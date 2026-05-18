@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/nicklzh/tauri-v2/main/schema.json",
+  "productName": "light-novel-reader",
+  "version": "0.1.0",
+  "identifier": "com.lnreader.app",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:1420",
+    "beforeDevCommand": "pnpm dev",
+    "beforeBuildCommand": "pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "轻小说阅读器",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 800,
+        "minHeight": 600,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "plugins": {
+    "shell": {
+      "open": true
+    }
+  }
+}

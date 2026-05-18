@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.lnreader.mapper.UserMapper">
+
+    <resultMap id="userMap" type="com.lnreader.model.entity.User">
+        <id property="id" column="id"/>
+        <result property="username" column="username"/>
+        <result property="email" column="email"/>
+        <result property="passwordHash" column="password_hash"/>
+        <result property="displayName" column="display_name"/>
+        <result property="avatarUrl" column="avatar_url"/>
+        <result property="bio" column="bio"/>
+        <result property="role" column="role"/>
+        <result property="emailVerified" column="email_verified"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <select id="findById" resultMap="userMap">
+        SELECT * FROM users WHERE id = #{id}
+    </select>
+
+    <select id="findByUsername" resultMap="userMap">
+        SELECT * FROM users WHERE username = #{username}
+    </select>
+
+    <select id="findByEmail" resultMap="userMap">
+        SELECT * FROM users WHERE email = #{email}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (username, email, password_hash, display_name, avatar_url, bio, role, email_verified, created_at, updated_at)
+        VALUES (#{username}, #{email}, #{passwordHash}, #{displayName}, #{avatarUrl}, #{bio}, #{role}, #{emailVerified}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <insert id="insertRefreshToken">
+        INSERT INTO refresh_tokens (user_id, token_hash, expires_at)
+        VALUES (#{userId}, #{tokenHash}, #{expiresAt})
+    </insert>
+
+    <select id="findRefreshToken" resultType="string">
+        SELECT token_hash FROM refresh_tokens
+        WHERE user_id = #{userId}
+          AND token_hash = #{tokenHash}
+          AND revoked = FALSE
+          AND expires_at > NOW()
+    </select>
+
+    <update id="revokeRefreshToken">
+        UPDATE refresh_tokens SET revoked = TRUE
+        WHERE user_id = #{userId} AND token_hash = #{tokenHash}
+    </update>
+
+    <update id="revokeAllRefreshTokens">
+        UPDATE refresh_tokens SET revoked = TRUE WHERE token_hash = #{tokenHash}
+    </update>
+</mapper>
